@@ -77,9 +77,14 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
 .gate div:first-child{color:var(--fg);font-weight:500}
 .q{font:900 clamp(22px,3.4vw,36px)/1.4 "Noto Serif TC",serif;margin:.2em 0 .5em}
 .q em{font-style:normal;color:var(--ac)}
-.nv{box-sizing:border-box;position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;--nav-side:clamp(16px,4vw,48px);padding:12px max(var(--nav-side),env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(var(--nav-side),env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--rule);z-index:5}
+.nv{box-sizing:border-box;position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;--nav-side:clamp(16px,4vw,48px);padding:8px max(var(--nav-side),env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(var(--nav-side),env(safe-area-inset-left,0px));background:var(--bg);border-top:1px solid var(--rule);z-index:5}
 .nv button{font:inherit;font-size:14px;color:var(--fg);background:none;border:0;cursor:pointer;padding:6px 4px}
 .nv button:disabled{opacity:.3;cursor:default}
+.nav-start{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+#home{display:inline-flex;align-items:center;gap:6px;color:var(--ac2);font-weight:600}
+#home:hover,#home:focus-visible{color:var(--ac)}
+#home,#pv,#nx{min-height:44px}
+@media(max-width:450px){.nav-start{display:contents}#home{gap:4px}}
 .dots{display:flex;gap:0;align-items:center}
 .dt{width:30px!important;height:28px;padding:0!important;position:relative;background:none!important;cursor:pointer;transition:width .35s cubic-bezier(.2,.7,.2,1)}
 .dt::before{content:"";position:absolute;left:3px;right:3px;top:50%;height:3px;margin-top:-1.5px;background:var(--rule);transition:background .3s,height .25s,margin .25s}
@@ -513,7 +518,11 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
 
 </main>
 <dialog id="shot" aria-label="捐款項目設定畫面"><button type="button" id="close-shot" autofocus>關閉 ×</button><img alt="線上捐款系統後台的捐款項目設定"></dialog>
-<nav class="nv"><button id="pv">‹ 上一頁</button><div class="dots" id="dots"></div><span id="ct"></span><button id="nx">下一頁 ›</button></nav>
+<nav class="nv" aria-label="簡報控制列">
+<div class="nav-start">
+<button type="button" id="home" data-g="0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 2.5 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>回首頁</button>
+<button id="pv">‹ 上一頁</button>
+</div><div class="dots" id="dots"></div><span id="ct"></span><button id="nx">下一頁 ›</button></nav>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -568,7 +577,7 @@ D.innerHTML=S.map((_,i)=>`<button class="dt" title="${NM[i]||''}" aria-label="�
 $$('.dt').forEach((d,i)=>d.onclick=()=>go(i));
 $$('[data-g]').forEach(b=>b.onclick=()=>go(+b.dataset.g));
 function cnt(s){$$('[data-n]',s).forEach(e=>{const n=+e.dataset.n,t0=performance.now();if(matchMedia("(prefers-reduced-motion: reduce)").matches){e.textContent=n;return}(function f(t){const k=Math.min(1,(t-t0)/1100);e.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
-function go(n){if(shot.open)shot.close();n=Math.max(0,Math.min(S.length-1,n));if(n===cur)return;cur=n;
+function go(n){if(shot.open)shot.close();n=Math.max(0,Math.min(S.length-1,n));if(n===cur&&n!==0)return;cur=n;
 S.forEach((s,i)=>{s.inert=i!==n;s.classList.toggle('on',i===n);s.classList.toggle('pv',i<n)});
 S[n].scrollTop=0;const pane=S[n].querySelector('.rt');if(pane)pane.scrollTop=0;cnt(S[n]);
 $$('.dt').forEach((d,i)=>d.classList.toggle('a',i===n));
