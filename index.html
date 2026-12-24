@@ -350,7 +350,11 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
 
 @media (max-width:820px), (pointer:coarse) and (orientation:landscape) and (max-height:500px){
  .cover-intro{display:block}
- .cover-qr,#s1 .tp > .pill,#s1 .cover-intro .bt{display:none}
+ .cover-qr,#s1 .tp,#s1 .ph figcaption,#s1 .ph::after,#s1 .cover-intro .bt{display:none}
+ #s1 .cover-intro{margin-top:0}
+}
+@media(max-width:820px){
+ #s1 .rt{position:relative;z-index:1;margin-top:clamp(-36px,-4vh,-24px);border-radius:28px 28px 0 0;background:var(--bg);padding-top:26px}
 }
 </style>
 </head>
