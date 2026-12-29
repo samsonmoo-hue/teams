@@ -422,86 +422,72 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
  .step h3,#t7 dt{font-size:22px}
 }
 @media(min-width:821px){
- :root{
-  --copy:clamp(24px,min(1.65vw,2.85vh),36px);
-  --subhead:clamp(28px,min(2.35vw,3.85vh),48px);
-  --title:clamp(38px,min(3.65vw,5.8vh),76px);
-  --legend:var(--copy);
- }
+ /* 桌機僅調整說明文字，標題、圖表、選單及頁碼沿用原字級。 */
+ :root{--copy:18px}
+ .cv .lead,.cv .profile dd,.st small,.case-view figcaption,
+ #ot dd,#t7 dd,#s17 .g2>div:first-child p,.sl[data-p] :is(.tg,ol li,dd),
+ #s16 .pn,#s16 .schedule-note{font-size:var(--copy)}
+ #s17 .g2>div:last-child>p{font-size:var(--copy)!important}
+ .case-view figcaption button{font-size:16px}
+ #s16 .lk{font-size:20px}
  .sl:not(.cv){padding:2.8vh 4.8vw 76px}
  .deck .sl:not(.cv) .in,#s2 .in,#s4 .in,#s17 .in{max-width:none}
- .sl .in{font-size:var(--copy);letter-spacing:.025em}
- .sl .in .lb{font-size:var(--copy);letter-spacing:.1em;line-height:1.4}
- .sl .in h2:not(.lb),#s2 h2,#s4 h2,#s5 h2{font-size:var(--title);line-height:1.25;margin:.15em 0 .35em}
- .sl.focus .in h2{font-size:calc(var(--title) * 1.16);margin:0}
+ .sl .in{letter-spacing:.025em}
+ .sl .in .lb{letter-spacing:.1em;line-height:1.4}
+ .sl .in h2:not(.lb),#s2 h2,#s4 h2,#s5 h2{line-height:1.25;margin:.15em 0 .35em}
+ .sl.focus .in h2{margin:0}
  .focus .focus-title{padding-block:1.6vh}
- .focus-title span{font-size:9.5vh}
- .sl:is(.focus,.essay) .in p{font-size:clamp(24px,min(2vw,3.24vh),44px);line-height:1.76;letter-spacing:.055em;margin-top:2.4vh}
- .sl.essay .in p{font-size:clamp(26px,min(2.15vw,3.6vh),48px)}
- .sl :is(blockquote,.takeaway){font-size:clamp(30px,min(2.15vw,3.6vh),50px);letter-spacing:.035em;padding-block:1.45vh}
+ .sl:is(.focus,.essay) .in p{line-height:1.76;letter-spacing:.055em;margin-top:2.4vh}
+ .sl :is(blockquote,.takeaway){letter-spacing:.035em;padding-block:1.45vh}
  .sl.essay blockquote{margin-top:4vh}
  .sl .in h3{line-height:1.35}
  .sl .in :is(p,dd,li),#ot dd,#st4 p,#t7 dd,#s17 .g2 p,.sl[data-p] :is(.tg,ol li){letter-spacing:.025em}
- #st4 p,.relations .step p,#s5 .case-copy{font-size:clamp(24px,min(1.85vw,3.05vh),40px);line-height:1.62}
+ #st4 p,.relations .step p,#s5 .case-copy{line-height:1.62}
  .relations .step{padding-block:2.25vh}
  #st4{row-gap:5vh}
  #s4 .cols{margin-top:3vh}
  .sl .in .g2{gap:4vw}
  .case-layout{grid-template-columns:1fr min(48%,68vh)}
- .case-view figcaption,.case-view button,.st small,.br,#ot dd,#s2 .in .g2 h3,.sl[data-p] :is(.tg,ol li,dd),#t7 dd,#s17 .g2>div:first-child p{font-size:var(--copy)}
  #s2 .g2{grid-template-columns:44fr 56fr}
  #s2 .st div{padding:.9vh 6px .9vh 0}
  #s2 .st small{line-height:1.32}
- #s2 .num{font-size:var(--title)}
- #s2 .st .num:not([data-n]){font-size:var(--copy)!important}
  #s2 .br{grid-template-columns:9.1em 1fr 1.4em;line-height:1.35;padding:.26vh 0}
  #s2 .br i{height:1.25vh}
  #s2 h3{margin:.8em 0 .35em}
- #ot dt{font-size:calc(var(--copy) * 1.08)}
- .sl[data-p] h3,.sl[data-p] .al dt{font-size:calc(var(--copy) * 1.1)}
  .sl[data-p] h3{margin:1.7vh 0 .9vh}
  .sl[data-p] .al dd{margin:.2vh 0 1vh}
  .sl[data-p] .al dt{padding-top:.75vh}
  .sl[data-p] :is(li,dd){line-height:1.5}
  .sl[data-p] li{padding:.95vh 0 .95vh 1.55em}
- .sl[data-p] li:before{font-size:1em;top:.95vh}
+ .sl[data-p] li:before{top:.95vh}
  .sl[data-p] .takeaway{margin-top:2vh}
  #s16 .ax,#s16 .gt .tb{grid-template-columns:max(27%,10.5em) 1fr;line-height:1.32}
- #s16 .ax,#s16 .gt .tb span,#s16 .pn{font-size:var(--copy)}
  #s16 .gt .tb{padding:.65vh 0}
  #s16 .tk{height:1.85vh}
  #s16 .pn{min-height:3em;margin-top:1.6vh!important;line-height:1.4}
  #s16 .pn br{display:none}
  #s16 .lk{margin:0 0 0 .5em}
  #s16 .in>p{line-height:1.35;margin:1vh 0 0!important}
- #s17 .q{font-size:var(--title)}
- #s17 .g2>div:last-child>p{font-size:var(--copy)!important}
  #s17 .g2>div:first-child{margin-bottom:3vh}
- #t7 .metric:before{font-size:var(--subhead)}
- .closing .q{font-size:3.85vw}
- .closing .in .closing-intro{font-size:clamp(26px,2vw,50px);max-width:35em}
+ .closing .in .closing-intro{max-width:35em}
  .cv .rt{padding:2.2vh 2.4vw}
  .cv .ph figcaption,.cv .brn{display:none}
  .cv .nl{margin:0}
- .cv .nl button,.cv .pill{font-size:clamp(16px,1.22vw,24px);padding:4px .6em}
+ .cv .nl button,.cv .pill{padding:4px .6em}
  .cv .cover-intro{margin-top:2vh;gap:1.1vw}
- .cv .ey,.cv .lead,.cv .profile,.cv .cover-qr span{font-size:var(--copy);line-height:1.4;letter-spacing:.02em}
+ .cv .ey,.cv .lead,.cv .profile,.cv .cover-qr span{line-height:1.4;letter-spacing:.02em}
  .cv .ey{font-family:var(--text-stack);font-weight:500;color:var(--ac2)}
  .cv .lead{margin-top:1.2vh}
- .cv .rt h1 span{font-size:clamp(42px,6.4vh,80px)}
  .cv .cover-qr img{width:clamp(126px,16vh,216px);margin:auto}
  .cv .cover-qr span{margin-top:4px;letter-spacing:0}
  .cv .profile{margin-top:2vh}
  .cv .profile div{padding:1.1vh 0}
- .cv .ix .rw b{font-size:clamp(24px,1.45vw,28px)}
  .cv .ix{padding-top:1.5vh}
- .cv .ih,.cv .m{font-size:clamp(14px,1vw,20px)}
- .cv .ix .rw{font-size:clamp(17px,1.4vw,26px);line-height:1.4;padding:1vh 0}
+ .cv .ix .rw{line-height:1.4;padding:1vh 0}
 }
 @media(min-width:821px) and (max-height:850px){
  .sl:not(.cv){padding:2vh 4vw 70px}
  #s2 .in h2 br,#s4 .in h2 br,#s16 .in h2 br{display:none}
- #s2 .in h2,#s4 .in h2,#s16 .in h2{font-size:min(3.15vw,5.4vh)}
  .sl[data-p] .tg{margin-bottom:1vh}
  .sl[data-p] :is(li,dd){line-height:1.4}
  .sl[data-p] .takeaway{margin-top:1.2vh}
@@ -509,7 +495,6 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
  #s2 h3{margin-top:.5em}
  .cv .rt{padding-block:1.5vh}
  .cv .profile div{padding:.45vh 0}
- .cv .ix .rw b{font-size:24px}
  .cv .ix .rw{padding:.7vh 0}
  .cv .cover-intro{margin-top:1vh}
 }
@@ -531,7 +516,6 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
  #t7 dt{margin-bottom:.2em}
 }
 @media(min-width:821px) and (max-width:1180px){
- .cv .ix .rw b{font-size:19px}
  .cv .profile{line-height:1.32}
  .cv .ix .rw .m:first-child{display:none}
  .cv .ix .rw{grid-template-columns:1fr auto}
@@ -718,7 +702,7 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
 <div class="ax r" style="--i:2"><span></span><div><span>第 1 天</span><span>第 30 天</span><span>第 60 天</span></div></div>
 <div class="gt r" style="--i:3" id="gt"></div>
 <div class="pn r" style="--i:4;margin-top:16px"></div>
-<p class="r" style="--i:5;font-size:var(--legend,13px);color:var(--mut);margin-top:12px"><span style="color:var(--ac2)">■</span> 主要工作　　<span style="color:var(--ac)">■</span> 三個方案　　各項工作前後交疊，依盤點結果滾動調整</p>
+<p class="r" style="--i:5;font-size:13px;color:var(--mut);margin-top:12px"><span style="color:var(--ac2)">■</span> 主要工作　　<span style="color:var(--ac)">■</span> 三個方案　　<span class="schedule-note">各項工作前後交疊，依盤點結果滾動調整</span></p>
 </div></section>
 
 
