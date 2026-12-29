@@ -471,7 +471,7 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
  .profile div{grid-template-columns:1fr}
 }
 @media(min-width:821px){
- .cv .cover-intro,.cv .ix{margin-inline:5%}
+ .cv{padding-inline:calc(clamp(10px,2vw,22px) + 5vw)}
 }
 @media(min-width:1121px) and (max-width:1536px){
  .cv .cover-intro{column-gap:1.5vw}
@@ -479,12 +479,18 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
  .cv .profile .work-areas{column-gap:10px}
  .cv .cover-qr img{width:clamp(111px,calc(23vw - 185px),148px);margin-inline:auto}
 }
-@media(min-width:821px) and (max-width:900px){
+@media(min-width:821px) and (max-width:950px){
  .cv .profile{gap:1.5%;grid-template-columns:6fr 7fr 8.5fr;letter-spacing:-.075em}
  .cv .profile .work-areas{grid-template-columns:1fr 1fr;column-gap:6px}
 }
 @media(min-width:1121px) and (max-width:1350px){
  .cv .profile dd{letter-spacing:-.025em}
+}
+@media(min-width:821px) and (max-width:910px), (min-width:1121px) and (max-width:1370px){
+ .cv .cs{grid-template-columns:30% minmax(0,1fr)}
+}
+@media(min-width:1537px) and (max-width:1640px){
+ .cv .profile{grid-template-columns:6.15fr 7.15fr 9fr;gap:2.5%}
 }
 </style>
 </head>
