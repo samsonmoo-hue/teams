@@ -470,6 +470,22 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
 @media(max-width:345px){
  .profile div{grid-template-columns:1fr}
 }
+@media(min-width:821px){
+ .cv .cover-intro,.cv .ix{margin-inline:5%}
+}
+@media(min-width:1121px) and (max-width:1536px){
+ .cv .cover-intro{column-gap:1.5vw}
+ .cv .profile{gap:2%;grid-template-columns:6.1fr 7.1fr 8.6fr}
+ .cv .profile .work-areas{column-gap:10px}
+ .cv .cover-qr img{width:clamp(111px,calc(23vw - 185px),148px);margin-inline:auto}
+}
+@media(min-width:821px) and (max-width:900px){
+ .cv .profile{gap:1.5%;grid-template-columns:6fr 7fr 8.5fr;letter-spacing:-.075em}
+ .cv .profile .work-areas{grid-template-columns:1fr 1fr;column-gap:6px}
+}
+@media(min-width:1121px) and (max-width:1350px){
+ .cv .profile dd{letter-spacing:-.025em}
+}
 </style>
 </head>
 <body>
