@@ -422,14 +422,14 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
 .profile .field{display:inline-block;flex:none;padding:.16em .56em;border-radius:4px;font:500 18px/1.45 var(--text-stack);letter-spacing:.05em;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 11%,var(--bg))}
 .profile .subjects{flex:none}
 @media(min-width:821px){
- .cv .cover-intro{align-items:start;margin-top:0}
+ .cv .cover-intro{align-items:start;margin-top:auto;flex-shrink:0}
  .cv .tp{justify-content:flex-end;margin-bottom:2vh}
  .cv .cover-side{display:contents}
  .cv .tp{grid-area:1 / 2}
  .cv .intro-text{grid-area:2 / 1}
  .cv .cover-qr{grid-area:2 / 2;align-self:start}
- .cv .rt{padding-block:2vh}
- .cv .ix{margin-block:auto;padding-top:clamp(16px,4vh,54px)}
+ .cv .rt{padding-block:2vh;padding-inline:clamp(44px,calc(7vw - 46px),108px)}
+ .cv .ix{margin-block:auto;padding-top:clamp(16px,3.4vh,46px);flex-shrink:0}
  .cv .ix .rw{padding-block:.9vh}
 }
 @media(min-width:821px) and (max-height:860px){
@@ -442,12 +442,12 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
  .profile .work-areas{column-gap:14px}
 }
 @media(min-width:821px) and (max-width:1280px){
- .cv .rt{padding-inline:2vw}
+ .cv .rt{padding-inline:clamp(2vw,calc(8vw - 68px),3vw)}
  .cv .cover-intro{column-gap:1.5vw}
  .profile{font-size:22px}
 }
 @media(min-width:821px) and (max-width:1120px){
- .cv .rt{padding:1vh 1.6vw}
+ .cv .rt{padding:1vh clamp(1.6vw,calc(8vw - 53px),3vw)}
  .cv .tp{margin-bottom:1vh}
  .cv .tp .pill{padding-block:5px}
  .cv .ix{padding-top:1vh}
