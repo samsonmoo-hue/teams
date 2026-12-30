@@ -46,11 +46,12 @@ h3{font-size:15px;margin:1.4em 0 .5em;color:var(--mut);font-weight:600;letter-sp
 .on .br i{transform:none}
 .br b{font-weight:500;text-align:right}
 @keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ax,.gt .tb{display:grid;grid-template-columns:clamp(154px,24%,230px) 1fr}
-.ax{font-size:12px;color:var(--mut);margin-bottom:4px}
-.ax div{display:flex;justify-content:space-between}
-.gt .tb{align-items:center;border-top:1px solid var(--rule);padding:7px 0;font-size:clamp(16px,2.1vw,22px);line-height:1.45}
-@media(max-width:350px){.ax{font-size:10px}}
+.ax,.gt .tb,#t7 b{font:700 clamp(1.15rem,min(2vw,3.1vh),1.65rem)/1.36 "Noto Serif TC",serif}
+.ax,.gt .tb{display:grid;grid-template-columns:min(10em,61%) 1fr}
+.ax{color:var(--mut);margin-bottom:4px}
+.ax div{display:flex;justify-content:space-between;font:400 12px/1.75 var(--text-stack)}
+.gt .tb{align-items:center;border-top:1px solid var(--rule);padding:7px 0}
+@media(max-width:380px){.ax div{font-size:10px}}
 .tk{position:relative;height:14px;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--rule) 0 calc(50% + .5px),transparent 0)}
 .tk i{position:absolute;top:2px;height:10px;transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*100ms + 400ms)}
 .on .tk i{transform:none}
@@ -298,13 +299,12 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
 #t7 thead span{display:block;font:600 .78em/1.3 Georgia,serif;color:var(--ac)}
 #t7 tbody tr+tr>*{border-top:1px solid var(--rule)}
 #t7 tbody th{font-weight:400;font-size:clamp(1rem,min(1.42vw,2.45vh),1.25rem);text-wrap:balance}
-#t7 b{display:block;font:700 clamp(1.15rem,min(2vw,3.1vh),1.65rem)/1.36 "Noto Serif TC",serif;margin-bottom:.1em}
+#t7 b{display:block;margin-bottom:.1em}
 #t7 td{border-inline-start:1px solid var(--rule);color:var(--ac2)}
 #t7 td[aria-label]::before{content:"";display:inline-block;vertical-align:middle;border:clamp(7px,.68vw,10px) solid currentColor;border-radius:50%}
 #t7 tbody tr:last-child{background:var(--cd)}
 #t7 tbody tr:last-child :is(b,td){color:var(--ac)}
 #t7 .phase-names{display:none}
-#t7 tbody th>span{display:inline-block}
 #s17 .targets{font-size:clamp(1rem,1.4vw,1.18rem);color:var(--ac2);line-height:1.5;margin:clamp(10px,1.8vh,22px) 0 0}
 @media(max-height:700px){
  #s17{padding-block:12px calc(70px + env(safe-area-inset-bottom,0px))}
@@ -684,7 +684,7 @@ const K=[
  ["社群互動經營","社群互動率、活動報名與合作詢問數",[2,3,6]],
  ["合作方案推進","完成評估的方案數、階段目標達成率",[3,4]],
  ["捐款服務品質","致謝、寄發收據與回報成果的準時率",[5,6]],
- ["行政效率提升","<span>每月 30 分鐘 AI 協作討論，</span><span>追蹤流程改善件數與節省工時</span>",[1,2,3,4,5,6]]
+ ["行政效率提升","與同仁進行面談，討論如何利用AI 改善流程以及節省工時",[1,2,3,4,5,6]]
 ];
 const P=[
   {
