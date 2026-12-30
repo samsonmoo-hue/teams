@@ -312,6 +312,7 @@ ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:900 24px 
 #t7 tbody tr:last-child{background:var(--cd)}
 #t7 tbody tr:last-child :is(b,td){color:var(--ac)}
 #t7 .phase-names{display:none}
+#t7 tbody th>span{display:inline-block}
 #s17 .targets{font-size:clamp(1rem,1.4vw,1.18rem);color:var(--ac2);line-height:1.5;margin:clamp(10px,1.8vh,22px) 0 0}
 @media(max-height:700px){
  #s17{padding-block:12px calc(70px + env(safe-area-inset-bottom,0px))}
@@ -693,7 +694,7 @@ const K=[
  ["社群互動經營","社群互動率、活動報名與合作詢問數",[2,3,6]],
  ["合作方案推進","完成評估的方案數、階段目標達成率",[3,4]],
  ["捐款服務品質","致謝、寄發收據與回報成果的準時率",[5,6]],
- ["行政效率提升","每月 30 分鐘 AI 協作討論，<span style=\"display:inline-block\">追蹤流程改善件數與節省工時</span>",[1,2,3,4,5,6]]
+ ["行政效率提升","<span>每月 30 分鐘 AI 協作討論，</span><span>追蹤流程改善件數與節省工時</span>",[1,2,3,4,5,6]]
 ];
 const P=[
   {
